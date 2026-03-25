@@ -1,16 +1,17 @@
 import 'package:expense_manager/Screen/Model/transaction_model.dart';
 import 'package:expense_manager/Screen/Services/services.dart';
+import 'package:expense_manager/blogs/tabbar/Tabbar.dart';
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
-class TransactionScreen extends StatefulWidget {
-  const TransactionScreen({super.key});
+class transactionScreen extends StatefulWidget {
+  const transactionScreen({super.key});
 
   @override
-  State<TransactionScreen> createState() => _TransactionScreenState();
+  State<transactionScreen> createState() => _transactionScreenState();
 }
 
-class _TransactionScreenState extends State<TransactionScreen> {
+class _transactionScreenState extends State<transactionScreen> {
   List<TransactionModel> transactions = [];
 
   final titleController = TextEditingController();
@@ -34,7 +35,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
     if (titleController.text.isEmpty || amountController.text.isEmpty) return;
 
     final transaction = TransactionModel(
-      id: Uuid().v4(),
+      id: const Uuid().v4(),
       title: titleController.text,
       amount: double.parse(amountController.text),
       type: selectedType,
@@ -92,10 +93,43 @@ class _TransactionScreenState extends State<TransactionScreen> {
                     });
                   },
                 ),
-                ElevatedButton(
-                  onPressed: addTransaction,
-                  child: const Text("Add"),
-                )
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    ElevatedButton(
+                      onPressed: addTransaction,
+                      child: const Text("Add Transaction"),
+                    ),
+                    TextButton.icon(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          PageRouteBuilder(
+                            pageBuilder: (context, animation, secondaryAnimation) => const AdvancedTabbar(),
+                            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                              const begin = Offset(1.0, 0.0);
+                              const end = Offset.zero;
+                              const curve = Curves.easeInOutQuart;
+
+                              var tween = Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+
+                              return SlideTransition(
+                                position: animation.drive(tween),
+                                child: FadeTransition(
+                                  opacity: animation,
+                                  child: child,
+                                ),
+                              );
+                            },
+                            transitionDuration: const Duration(milliseconds: 600),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.chrome_reader_mode, color: Colors.blueAccent),
+                      label: const Text("View Blogs", style: TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.bold)),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),

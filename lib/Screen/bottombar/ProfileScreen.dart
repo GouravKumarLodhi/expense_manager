@@ -1,8 +1,11 @@
+import 'package:expense_manager/ContactUs/contactUs.dart';
+import 'package:expense_manager/KYCForm/KYCform.dart';
+import 'package:expense_manager/LearnPattern/LearnPattern.dart';
+import 'package:expense_manager/PrivacyPolicy/Privacypolicy.dart';
 import 'package:expense_manager/Screen/Services/services.dart';
 import 'package:expense_manager/Screen/login.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -12,7 +15,6 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-
   String name = "";
   String email = "";
 
@@ -34,9 +36,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
 
-
     await prefs.setBool("isLoggedIn", false);
-
 
     Navigator.pushAndRemoveUntil(
       context,
@@ -53,52 +53,160 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  void _showFileName(String fileName) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("File: $fileName")),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(title: const Text("Profile")),
+      body: SingleChildScrollView( // ✅ overflow safety
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              const CircleAvatar(
+                radius: 50,
+                child: Icon(Icons.person, size: 40),
+              ),
 
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
+              const SizedBox(height: 15),
 
-            const CircleAvatar(
-              radius: 50,
-              child: Icon(Icons.person, size: 40),
-            ),
-
-            const SizedBox(height: 15),
-
-            Text(
-              name,
-              style: const TextStyle(
+              Text(
+                name,
+                style: const TextStyle(
                   fontSize: 20,
-                  fontWeight: FontWeight.bold),
-            ),
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
 
-            const SizedBox(height: 5),
+              const SizedBox(height: 5),
 
-            Text(
-              email,
-              style: const TextStyle(color: Colors.grey),
-            ),
+              Text(
+                email,
+                style: const TextStyle(color: Colors.grey),
+              ),
 
-            const SizedBox(height: 30),
+              const SizedBox(height: 30),
 
-            ListTile(
-              leading: const Icon(Icons.delete, color: Colors.red),
-              title: const Text("Clear All Expense Data"),
-              onTap: clearExpenseData,
-            ),
+              /// 🔥 BUTTON SECTION
+              Column(
+                children: [
 
-            ListTile(
-              leading: const Icon(Icons.logout, color: Colors.blue),
-              title: const Text("Logout"),
-              onTap: logout,
-            ),
-          ],
+                  /// 🔹 FIRST ROW
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => LearnPatternPage(),
+                              ),
+                            );
+                          },
+                          child: const Text("Learn Pattern"),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => SupportPage(),
+                              ),
+                            );
+                          },
+                          child: const Text("Contact"),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => KYCPage(),
+                              ),
+                            );
+                          },
+                          child: const Text("KYC"),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  /// 🔹 SECOND ROW
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>PrivacyPolicyPage  (),
+                              ),
+                            );
+                          },
+                          child: const Text("KYC"),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () => _showFileName("History"),
+                          child: const Text("History"),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () => _showFileName("Settings"),
+                          child: const Text("Settings"),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () => _showFileName("Help"),
+                          child: const Text("Help"),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 20),
+
+              ListTile(
+                leading: const Icon(Icons.delete, color: Colors.red),
+                title: const Text("Clear All Expense Data"),
+                onTap: clearExpenseData,
+              ),
+
+              ListTile(
+                leading: const Icon(Icons.logout, color: Colors.blue),
+                title: const Text("Logout"),
+                onTap: logout,
+              ),
+            ],
+          ),
         ),
       ),
     );

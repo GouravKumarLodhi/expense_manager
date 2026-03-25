@@ -8,7 +8,7 @@ plugins {
 android {
     namespace = "com.example.expense_manager"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // ndkVersion = flutter.ndkVersion // Commented out to resolve NDK corruption issue
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

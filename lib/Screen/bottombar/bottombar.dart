@@ -3,6 +3,7 @@ import 'package:expense_manager/Screen/bottombar/%20ReportScreen.dart';
 import 'package:expense_manager/Screen/bottombar/DashboardScreen.dart';
 import 'package:expense_manager/Screen/bottombar/ProfileScreen.dart';
 import 'package:expense_manager/Screen/bottombar/TransactionScreen.dart';
+import 'package:expense_manager/blogs/About/about.dart';
 import 'package:flutter/material.dart';
 
 
@@ -18,7 +19,7 @@ class _bottombarState extends State<bottombar> {
   int _currentIndex = 0;
 
   final List<Widget> _pages = const [
-    DashboardScreen(),
+    ServicesPage(),
     TransactionScreen(),
     ReportScreen(),
     ProfileScreen(),
@@ -54,11 +55,11 @@ class _bottombarState extends State<bottombar> {
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.bar_chart),
-            label: "Reports",
+            label: "service",
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
-            label: "Profile",
+            label: "about us",
           ),
         ],
       ),
